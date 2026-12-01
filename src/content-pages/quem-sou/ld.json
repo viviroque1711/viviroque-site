@@ -22,14 +22,15 @@
    "url": "https://viviroque.com.br/",
    "image": "https://viviroque.com.br/img/viviane-roque-retrato.png",
    "jobTitle": "Fundadora",
-   "description": "Especialista em transformação digital, gestão de operações e inteligência artificial. Fundadora da Roque Business Evolution e do Aurora Premium.",
+   "description": "Especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial. Fundadora da Roque Business Evolution e do Aurora Premium.",
    "sameAs": [
     "https://www.linkedin.com/in/vivianepereirambas/",
     "https://www.instagram.com/viviroqueoficial/"
    ],
    "knowsAbout": [
     "Transformação digital",
-    "Gestão de operações",
+    "Desenvolvimento de sistemas",
+    "Desenvolvimento de aplicativos",
     "Inteligência artificial para empresas",
     "Automação de processos",
     "Governança e PMO",
@@ -103,7 +104,7 @@
      "name": "Quem é Viviane Roque?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Viviane Roque é especialista em transformação digital, gestão de operações e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998."
+      "text": "Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998."
      }
     },
     {

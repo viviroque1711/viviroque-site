@@ -2,7 +2,7 @@
 // Ao mudar uma página de verdade, atualize a frase aqui e a data em src/data/lastmod.json (o gerador de conteúdo já faz a data).
 export const LLMS_INTRO = {
   title: 'Viviane Roque',
-  summary: 'Viviane Roque é especialista em transformação digital, gestão de operações e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.',
+  summary: 'Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.',
   about: 'Este site apresenta a trajetória, a atuação com empresas e lideranças e a mentoria de Viviane Roque. Contato pelo WhatsApp +55 11 97396-7161. Empresas: Roque Business Evolution (https://roquebusinessevolution.com/), agência de IA, sites e software. Produto: Aurora Premium (https://aurorapremium.com/), sistema de agendamento e gestão para salões, barbearias, clínicas, spas e pet shops.',
 };
 export const GROUPS = ['Sobre Viviane Roque', 'Atuação e mentoria', 'Contato e institucional'];

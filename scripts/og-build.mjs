@@ -18,7 +18,7 @@ const b64 = (p) => 'data:image/png;base64,' + fs.readFileSync(path.join(root, p)
 
 const PAGES = {
   home: ['Viviane Roque', 'Tecnologia de grande empresa a serviço de quem empreende'],
-  'quem-sou': ['Quem é Viviane Roque', 'Trajetória desde 1998 em tecnologia e operações'],
+  'quem-sou': ['Quem é Viviane Roque', 'Trajetória em tecnologia desde 1998'],
   'minha-atuacao': ['Atuação de Viviane Roque', 'Empresas e lideranças'],
   'trabalhe-comigo': ['Mentoria com Viviane Roque', 'Para líderes e empresários'],
   'para-empresas': ['Para empresas', 'Roque Business Evolution'],

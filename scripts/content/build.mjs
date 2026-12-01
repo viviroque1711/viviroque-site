@@ -16,9 +16,9 @@ const person = () => ({
   url: SITE.url + '/',
   image: SITE.url + '/img/viviane-roque-retrato.png',
   jobTitle: 'Fundadora',
-  description: 'Especialista em transformação digital, gestão de operações e inteligência artificial. Fundadora da Roque Business Evolution e do Aurora Premium.',
+  description: 'Especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial. Fundadora da Roque Business Evolution e do Aurora Premium.',
   sameAs: [SITE.linkedin, SITE.instagram],
-  knowsAbout: ['Transformação digital', 'Gestão de operações', 'Inteligência artificial para empresas', 'Automação de processos', 'Governança e PMO', 'Gestão de projetos', 'Mentoria para líderes e empresários', 'Sistemas de agendamento e gestão'],
+  knowsAbout: ['Transformação digital', 'Desenvolvimento de sistemas', 'Desenvolvimento de aplicativos', 'Inteligência artificial para empresas', 'Automação de processos', 'Governança e PMO', 'Gestão de projetos', 'Mentoria para líderes e empresários', 'Sistemas de agendamento e gestão'],
   worksFor: { '@id': RBE_ID },
   hasCredential: ['PMP', 'SAFe Agilist', 'PSM', 'Six Sigma Master Black Belt'].map((n) => ({ '@type': 'EducationalOccupationalCredential', name: n, credentialCategory: 'certification' })),
   alumniOf: [
@@ -84,7 +84,7 @@ const TL_JS = `
 const home = {
   path: '/',
   title: 'Viviane Roque: Transformação Digital, IA e Gestão',
-  description: 'Viviane Roque, especialista em transformação digital, fundadora do Aurora Premium e da Roque Business Evolution. Desde 1998 em tecnologia e operações.',
+  description: 'Viviane Roque, especialista em transformação digital, fundadora do Aurora Premium e da Roque Business Evolution. Desde 1998 em tecnologia.',
   image: OG('home'),
   js: TL_JS,
   body: `
@@ -92,7 +92,7 @@ const home = {
   <div class="hero-in">
     <div class="hero-text">
       <h1 id="h1">Tecnologia de grande empresa a serviço de quem empreende</h1>
-      <p class="lead">Sou Viviane Roque, especialista em transformação digital e fundadora do Aurora Premium. Trabalho com tecnologia e operações desde 1998 e hoje levo esse repertório ao pequeno e médio empreendedor.</p>
+      <p class="lead">Sou Viviane Roque, especialista em transformação digital e fundadora do Aurora Premium. Trabalho com tecnologia desde 1998 e hoje levo esse repertório ao pequeno e médio empreendedor.</p>
       <div class="btns">${cta()} <a class="btn ghost" href="/quem-sou/">Conhecer minha trajetória</a></div>
     </div>
     <div class="hero-photo"><img src="/img/viviane-roque-retrato-510w.webp" srcset="/img/viviane-roque-retrato-340w.webp 340w, /img/viviane-roque-retrato-510w.webp 510w" sizes="(min-width: 900px) 38vw, 100vw" width="510" height="564" alt="Retrato de Viviane Roque" fetchpriority="high" decoding="async"></div>
@@ -141,7 +141,7 @@ const home = {
 
 // ------------------------------------------------------------------ QUEM SOU
 const quemFaq = faq([
-  { q: 'Quem é Viviane Roque?', a: '<p>Viviane Roque é especialista em transformação digital, gestão de operações e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998.</p>' },
+  { q: 'Quem é Viviane Roque?', a: '<p>Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998.</p>' },
   { q: 'Qual é a trajetória de Viviane Roque?', a: '<p>Começou em 1998 na BCP, depois Claro, estruturando operações digitais. Passou pela Ernst & Young e pela NEC, atuou no PMO da Arena Fonte Nova na Copa de 2014, fundou a Roque Business Evolution, lançou o Aurora Premium em 2025 e criou o EngageBot. Hoje conduz uma agência de IA.</p>' },
   { q: 'O que é a Roque Business Evolution?', a: '<p>É a agência de IA, criação de sites, desenvolvimento de software e transformação digital fundada por Viviane Roque. O site é <a href="https://roquebusinessevolution.com/">roquebusinessevolution.com</a>.</p>' },
   { q: 'Viviane Roque trabalha com inteligência artificial?', a: '<p>Sim. Pela Roque Business Evolution, Viviane Roque conduz uma <a href="https://roquebusinessevolution.com/agentes-de-ia-para-empresas/">agência de IA</a> que cria agentes de inteligência artificial, automações e sites com SEO, e criou o EngageBot, atendimento com IA no WhatsApp.</p>' },
@@ -155,14 +155,14 @@ const quemCrumb = [{ name: 'Início', path: '/' }, { name: 'Quem sou', path: '/q
 const quem = {
   path: '/quem-sou/',
   title: 'Quem é Viviane Roque, fundadora do Aurora Premium',
-  description: 'Conheça Viviane Roque: trajetória desde 1998 em tecnologia e operações, fundadora da Roque Business Evolution e do Aurora Premium e formação.',
+  description: 'Conheça Viviane Roque: trajetória em tecnologia desde 1998, fundadora da Roque Business Evolution e do Aurora Premium e formação.',
   image: OG('quem-sou'),
   body: `
 <section class="page-hero" aria-labelledby="h1">
   <div class="wrap">
     ${crumbHtml(quemCrumb)}
     <h1 id="h1">Quem é Viviane Roque</h1>
-    <p class="lead">Viviane Roque é especialista em transformação digital, gestão de operações e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.</p>
+    <p class="lead">Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.</p>
   </div>
 </section>
 
@@ -223,14 +223,14 @@ const atuaCrumb = [{ name: 'Início', path: '/' }, { name: 'Atuação', path: '/
 const atua = {
   path: '/minha-atuacao/',
   title: 'Atuação de Viviane Roque: Empresas e Lideranças',
-  description: 'Como Viviane Roque atua: consultoria de transformação digital e gestão de operações para empresas e mentoria individual para líderes e empresários.',
+  description: 'Como Viviane Roque atua: transformação digital e desenvolvimento de sistemas e aplicativos para empresas e mentoria individual para líderes e empresários.',
   image: OG('minha-atuacao'),
   body: `
 <section class="page-hero" aria-labelledby="h1">
   <div class="wrap">
     ${crumbHtml(atuaCrumb)}
     <h1 id="h1">Como Viviane Roque atua com empresas e lideranças</h1>
-    <p class="lead">Viviane Roque atua como consultora de transformação digital e gestão de operações. Com empresas, o trabalho acontece por meio da Roque Business Evolution; com líderes e empresários, em mentoria individual.</p>
+    <p class="lead">Viviane Roque atua como consultora de transformação digital, sistemas e aplicativos. Com empresas, o trabalho acontece por meio da Roque Business Evolution; com líderes e empresários, em mentoria individual.</p>
   </div>
 </section>
 
