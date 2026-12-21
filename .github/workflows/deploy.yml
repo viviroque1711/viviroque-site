@@ -46,3 +46,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    # Depois de publicar, avisa o Bing (ChatGPT, Copilot) e os demais buscadores do IndexNow. Nunca derruba a publicação.
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avisa Bing e buscadores (IndexNow) das páginas publicadas
+        continue-on-error: true
+        run: sleep 45 && node scripts/indexnow.mjs https://viviroque.com.br public
