@@ -1,0 +1,101 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/#page",
+   "url": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/",
+   "name": "Transformação digital em pequenas empresas: comece pelas pessoas",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://viviroque.com.br/#website"
+   },
+   "about": {
+    "@id": "https://viviroque.com.br/#viviane-roque"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/#article",
+   "headline": "Transformação digital em pequenas empresas: comece pelas pessoas",
+   "description": "Transformação digital em pequenas empresas começa pelas pessoas. Veja cinco passos para começar, os erros comuns e onde a inteligência artificial entra.",
+   "image": "https://viviroque.com.br/og/transformacao-digital-em-pequenas-empresas.jpg",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "pt-BR",
+   "author": {
+    "@type": "Person",
+    "@id": "https://viviroque.com.br/#viviane-roque",
+    "name": "Viviane Roque",
+    "url": "https://viviroque.com.br/quem-sou/"
+   },
+   "publisher": {
+    "@id": "https://viviroque.com.br/#viviane-roque"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/#page"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O que é transformação digital em uma pequena empresa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É mudar o jeito de trabalhar com apoio da tecnologia, para atender melhor, perder menos tempo e decidir com informação. Comprar um sistema é só uma parte disso."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quanto custa começar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende do problema escolhido. Conversar com a equipe e desenhar o processo não exige sistema novo, e isso evita pagar por uma ferramenta que ninguém vai usar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "E se a equipe resistir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ouça antes de insistir. A resistência costuma mostrar um medo ou um problema real do processo. Traga quem resiste para o teste e ajuste com essa pessoa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Preciso contratar uma consultoria?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nem sempre. Os cinco passos podem ser feitos por conta própria. A ajuda de fora vale quando a empresa já tentou e parou, ou quando a mudança envolve vários sistemas."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://viviroque.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Conteúdos",
+     "item": "https://viviroque.com.br/conteudos/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Transformação digital em pequenas empresas",
+     "item": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/"
+    }
+   ]
+  }
+ ]
+}

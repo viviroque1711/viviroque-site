@@ -23,6 +23,7 @@ const PAGES = {
   'trabalhe-comigo': ['Mentoria com Viviane Roque', 'Para líderes e empresários'],
   'para-empresas': ['Para empresas', 'Roque Business Evolution'],
   conteudos: ['Conteúdos de Viviane Roque', 'Gestão, estratégia e tecnologia'],
+  'transformacao-digital-em-pequenas-empresas': ['Transformação digital em pequenas empresas', 'Comece pelas pessoas'],
   contato: ['Fale com Viviane Roque', 'WhatsApp +55 11 97396-7161'],
 };
 const css = ['literata/latin-600.css', 'literata/latin-400.css', 'schibsted-grotesk/latin-500.css', 'schibsted-grotesk/latin-600.css'].map(fontCss).join('\n');

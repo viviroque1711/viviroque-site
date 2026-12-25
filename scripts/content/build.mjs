@@ -418,31 +418,43 @@ const emp = {
 
 // ------------------------------------------------------------------ CONTEÚDOS
 const contCrumb = [{ name: 'Início', path: '/' }, { name: 'Conteúdos', path: '/conteudos/' }];
+// Artigos publicados: cada um tem endereço próprio, embaixo de /conteudos/.
+const PUBLICADOS = [
+  { path: '/conteudos/transformacao-digital-em-pequenas-empresas/', t: 'Transformação digital em pequenas empresas: comece pelas pessoas', d: 'Por que o sistema sozinho não resolve e cinco passos para começar com a equipe junto.' },
+];
 const ARTIGOS = [
   ['O que CEOs subestimam ao assumir uma operação local no Brasil', 'As armadilhas culturais e operacionais que derrubam líderes globais ao assumir operações locais.'],
   ['Por que crescimento sem governança destrói margens', 'Crescer rápido é o sonho de qualquer negócio. Sem governança, vira ineficiência e perda de margem.'],
   ['Os 3 erros silenciosos que travam operações B2B no Brasil', 'Os maiores obstáculos ao crescimento raramente aparecem em dashboards. Eles se escondem em processos e detalhes.'],
   ['O líder que você precisa se tornar', 'Liderança não é controlar pessoas. É criar um ambiente em que elas possam crescer.'],
   ['Estratégia sem execução é ilusão', 'Por que a maioria das estratégias falha na implementação e como evitar esse erro.'],
-  ['Transformação digital começa com as pessoas', 'A tecnologia é a ferramenta. A mudança de verdade acontece nas pessoas.'],
   ['Governança que funciona na prática', 'Frameworks de governança aplicados em empresas reais.'],
 ];
 const cont = {
   path: '/conteudos/',
   title: 'Artigos de Viviane Roque sobre Gestão e Tecnologia',
-  description: 'Temas dos artigos de Viviane Roque sobre liderança, estratégia, governança e transformação digital, escritos para empresas e empreendedores.',
+  description: 'Artigos de Viviane Roque sobre liderança, estratégia, governança e transformação digital, escritos para empresas e empreendedores.',
   image: OG('conteudos'),
   body: `
-<!-- REVISAR: aguardando pacote com os artigos. Os títulos abaixo vieram do site antigo, onde os artigos nunca tiveram página própria. Quando o texto de cada artigo chegar, cada item vira uma URL individual. -->
+<!-- Os temas dos próximos artigos vieram do site antigo, onde os artigos nunca tiveram página própria. Artigo pronto sai de ARTIGOS e entra em PUBLICADOS, com URL individual. -->
 <section class="page-hero" aria-labelledby="h1">
   <div class="wrap">
     ${crumbHtml(contCrumb)}
     <h1 id="h1">Conteúdos de Viviane Roque</h1>
-    <p class="lead">Reflexões sobre liderança, estratégia, governança e transformação digital para empresas e empreendedores. Os artigos completos estão em preparação; abaixo estão os temas.</p>
+    <p class="lead">Reflexões sobre liderança, estratégia, governança e transformação digital para empresas e empreendedores. O primeiro artigo já está no ar, e os próximos temas estão logo abaixo.</p>
   </div>
 </section>
 
-<section class="sec paper" id="temas" aria-labelledby="temas-h">
+<section class="sec paper" id="artigos" aria-labelledby="artigos-h">
+  <div class="wrap">
+    <h2 id="artigos-h">Artigos publicados</h2>
+    <ul class="list-art">
+${PUBLICADOS.map((a) => `      <li><h3><a href="${a.path}">${esc(a.t)}</a></h3><p>${esc(a.d)}</p></li>`).join('\n')}
+    </ul>
+  </div>
+</section>
+
+<section class="sec studio" id="temas" aria-labelledby="temas-h">
   <div class="wrap">
     <h2 id="temas-h">Temas dos próximos artigos de Viviane Roque</h2>
     <ul class="list-art">
@@ -459,6 +471,93 @@ ${ARTIGOS.map(([t, d]) => `      <li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).j
   </div>
 </section>`,
   get graph() { return [webpage('/conteudos/', 'Conteúdos de Viviane Roque', { '@type': 'CollectionPage' }), crumbLd(contCrumb)]; },
+};
+
+// ------------------------------------------------------------------ ARTIGO: transformação digital em pequenas empresas
+// Texto aprovado pela Viviane em 25/12/2026. Visão pessoal; a página de consultoria é a /transformacao-digital/ da Roque.
+const TD = { path: PUBLICADOS[0].path, date: '2026-12-25', dateText: '25 de dezembro de 2026', h1: PUBLICADOS[0].t };
+const tdCrumb = [...contCrumb, { name: 'Transformação digital em pequenas empresas', path: TD.path }];
+const tdFaq = faq([
+  { q: 'O que é transformação digital em uma pequena empresa?', a: '<p>É mudar o jeito de trabalhar com apoio da tecnologia, para atender melhor, perder menos tempo e decidir com informação. Comprar um sistema é só uma parte disso.</p>' },
+  { q: 'Quanto custa começar?', a: '<p>Depende do problema escolhido. Conversar com a equipe e desenhar o processo não exige sistema novo, e isso evita pagar por uma ferramenta que ninguém vai usar.</p>' },
+  { q: 'E se a equipe resistir?', a: '<p>Ouça antes de insistir. A resistência costuma mostrar um medo ou um problema real do processo. Traga quem resiste para o teste e ajuste com essa pessoa.</p>' },
+  { q: 'Preciso contratar uma consultoria?', a: '<p>Nem sempre. Os cinco passos podem ser feitos por conta própria. A ajuda de fora vale quando a empresa já tentou e parou, ou quando a mudança envolve vários sistemas.</p>' },
+], { pagePath: TD.path });
+const artTd = {
+  path: TD.path,
+  title: 'Transformação Digital em Pequenas Empresas | Viviane Roque',
+  description: 'Transformação digital em pequenas empresas começa pelas pessoas. Veja cinco passos para começar, os erros comuns e onde a inteligência artificial entra.',
+  image: OG('transformacao-digital-em-pequenas-empresas'),
+  ogType: 'article',
+  body: `
+<article>
+<section class="page-hero art-hero" aria-labelledby="h1">
+  <div class="wrap">
+    ${crumbHtml(tdCrumb)}
+    <h1 id="h1">${esc(TD.h1)}</h1>
+    <p class="lead">Transformação digital em pequenas empresas é usar tecnologia para trabalhar melhor, atender melhor e decidir com mais clareza. Ela começa pelas pessoas que fazem o trabalho todos os dias, e só depois passa pela escolha do sistema.</p>
+    <p class="cap">Por <a href="/quem-sou/">Viviane Roque</a>, <time datetime="${TD.date}">${TD.dateText}</time></p>
+  </div>
+</section>
+
+<section class="sec paper"><div class="wrap"><div class="prose">
+<p>Trabalho com tecnologia desde 1998. Comecei na telefonia analógica, passei por grandes operações e hoje levo esse repertório a quem empreende. Em todo esse tempo, uma ideia só ficou mais forte para mim: transformação digital se faz com pessoas antes de se fazer com sistemas.</p>
+<h2>O que os números mostram</h2>
+<p>Os pequenos negócios brasileiros estão mais digitais. Na <a href="https://agenciasebrae.com.br/dados/maturidade-digital-dos-pequenos-negocios-brasileiros-cresce-10-em-dois-anos/" rel="noopener">pesquisa do Sebrae</a>, a nota média de maturidade digital subiu de 35 pontos em 2024 para 39 em 2026, numa escala de 0 a 80.</p>
+<p>Um dado me chama mais atenção. A <a href="https://sebraepr.com.br/impulsiona/pesquisa-maturidade-digital-dos-pequenos-negocios-2026/" rel="noopener">participação dos funcionários</a> passou de 0,9 para 2,4 pontos no mesmo período e virou o segundo item mais bem avaliado da pesquisa. Para mim, é um sinal de que as pessoas estão entrando na conversa.</p>
+<h2>Por que o sistema sozinho não resolve</h2>
+<p>Um sistema novo muda a rotina de alguém. Se essa pessoa não entende o motivo, ela volta para o caderno, para a planilha ou para a memória, e a empresa passa a ter dois jeitos de fazer a mesma coisa.</p>
+<ul>
+<li><b>Ninguém perguntou a quem usa.</b> A recepção conhece problemas que o dono não vê.</li>
+<li><b>Mudou tudo de uma vez.</b> A equipe precisa aprender e atender ao mesmo tempo.</li>
+<li><b>Faltou um responsável.</b> Quando a dúvida é de todos, ninguém responde.</li>
+<li><b>Digitalizaram a bagunça.</b> Um processo confuso continua confuso dentro do computador.</li>
+</ul>
+</div></div></section>
+
+<section class="sec studio" id="cinco-passos" aria-labelledby="passos-h"><div class="wrap">
+<h2 id="passos-h">Como começar em cinco passos</h2>
+<ol class="steps">
+<li><b>Escolha um problema, e não uma ferramenta.</b> Prefira algo que se repete toda semana, como faltas na agenda, pedidos perdidos ou caixa que não fecha.</li>
+<li><b>Converse com quem faz o trabalho.</b> Pergunte onde a pessoa perde tempo e o que ela já tentou.</li>
+<li><b>Desenhe o jeito novo no papel.</b> Escreva quem faz o quê, em que ordem e o que deixa de ser feito.</li>
+<li><b>Teste pequeno.</b> Comece com uma pessoa, um setor ou uma semana, e ajuste antes de levar para todos.</li>
+<li><b>Meça e conte o resultado.</b> Escolha um número simples, compare antes e depois e mostre para a equipe.</li>
+</ol>
+</div></section>
+
+<section class="sec paper"><div class="wrap"><div class="prose">
+<h2>Um exemplo do dia a dia</h2>
+<p>Imagine um salão que quer reduzir faltas. O caminho mais comum é contratar um sistema e avisar a equipe na segunda-feira.</p>
+<p>O caminho que recomendo é outro. A dona pergunta à recepção por que as clientes faltam, combina quem cuida das confirmações e testa o lembrete por algumas semanas. Só então compara as faltas de antes e de depois.</p>
+<p>Foi pensando nesse dia a dia que criei o <a href="https://aurorapremium.com/">Aurora Premium</a>, sistema de agendamento e gestão para quem atende com hora marcada.</p>
+<h2>E a inteligência artificial?</h2>
+<p>A regra é a mesma. A inteligência artificial ajuda a responder clientes, organizar informações e tirar tarefas repetidas das mãos da equipe. As pessoas continuam decidindo o que ela pode fazer sozinha e o que precisa de aprovação.</p>
+<p>Comece por uma tarefa simples e de baixo risco. Quando a equipe confiar no resultado, passe para a próxima.</p>
+</div></div></section>
+</article>
+
+${tdFaq.html}
+
+<section class="sec dark" id="conversar" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 id="cta-h">Vamos conversar sobre a sua empresa</h2>
+    <p class="read">Pela <a href="https://roquebusinessevolution.com/transformacao-digital/">Roque Business Evolution</a>, faço esse trabalho do diagnóstico à capacitação da equipe. Se quiser contar onde a sua operação trava hoje, me chame no WhatsApp.</p>
+    <div class="btns">${cta('Falar no WhatsApp', 'Olá, Viviane! Li o seu artigo sobre transformação digital e quero conversar sobre a minha empresa.')}</div>
+  </div>
+</section>`,
+  get graph() {
+    return [
+      webpage(TD.path, TD.h1),
+      {
+        '@type': 'Article', '@id': pageUrl(TD.path) + '#article', headline: TD.h1, description: artTd.description,
+        image: SITE.url + artTd.image, datePublished: TD.date, dateModified: TD.date, inLanguage: 'pt-BR',
+        author: { '@type': 'Person', '@id': PERSON_ID, name: 'Viviane Roque', url: SITE.url + '/quem-sou/' },
+        publisher: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': pageUrl(TD.path) + '#page' },
+      },
+      tdFaq.ld, crumbLd(tdCrumb),
+    ];
+  },
 };
 
 // ------------------------------------------------------------------ CONTATO
@@ -574,5 +673,5 @@ const term = {
   get graph() { return [webpage('/termos-de-uso/', 'Termos de Uso'), crumbLd(termCrumb)]; },
 };
 
-for (const p of [home, quem, atua, ment, emp, cont, contato, priv, term]) writePage(p);
+for (const p of [home, quem, atua, ment, emp, cont, artTd, contato, priv, term]) writePage(p);
 finish();

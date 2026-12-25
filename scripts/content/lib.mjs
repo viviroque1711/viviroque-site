@@ -6,7 +6,7 @@ import { SITE } from '../../src/data/site.mjs';
 
 export const root = path.resolve(import.meta.dirname, '..', '..');
 export const pagesDir = path.join(root, 'src', 'content-pages');
-export const TODAY = '2026-10-21';
+export const TODAY = '2026-12-25';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');

@@ -1,6 +1,7 @@
 /
 /contato/
 /conteudos/
+/conteudos/transformacao-digital-em-pequenas-empresas/
 /minha-atuacao/
 /para-empresas/
 /politica-de-privacidade/
