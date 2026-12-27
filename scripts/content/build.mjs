@@ -31,7 +31,8 @@ const person = () => ({
 // Referência curta à pessoa, com o nome junto: quem lê só esta página sabe de quem se trata.
 const PERSON_REF = { '@type': 'Person', '@id': PERSON_ID, name: 'Viviane Roque', url: SITE.url + '/quem-sou/' };
 const website = () => ({ '@type': 'WebSite', '@id': SITE_ID, url: SITE.url + '/', name: 'Viviane Roque', alternateName: 'Vivi Roque', inLanguage: 'pt-BR', publisher: { '@id': PERSON_ID } });
-const profile = (p, name, modified = '2026-12-27') => ({ '@type': 'ProfilePage', '@id': pageUrl(p) + '#profile', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, mainEntity: { '@id': PERSON_ID }, dateModified: modified });
+// dateModified com hora e fuso: só com a data, o Google marca "valor de datetime inválido" na Página de perfil.
+const profile = (p, name, modified = '2026-12-27T12:00:00-03:00') => ({ '@type': 'ProfilePage', '@id': pageUrl(p) + '#profile', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, mainEntity: { '@id': PERSON_ID }, dateModified: modified });
 const webpage = (p, name, extra = {}) => ({ '@type': 'WebPage', '@id': pageUrl(p) + '#page', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, about: PERSON_REF, ...extra });
 
 const cta = (text = 'Falar no WhatsApp', msg = WA_DEFAULT) => `<a class="btn" href="${wa(msg)}" rel="noopener">${text}</a>`;
@@ -489,7 +490,7 @@ ${ARTIGOS.map(([t, d]) => `      <li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).j
 
 // ------------------------------------------------------------------ ARTIGO: transformação digital em pequenas empresas
 // Texto aprovado pela Viviane em 25/12/2026. Visão pessoal; a página de consultoria é a /transformacao-digital/ da Roque.
-const TD = { path: PUBLICADOS[0].path, date: '2026-12-25', dateText: '25 de dezembro de 2026', h1: PUBLICADOS[0].t };
+const TD = { path: PUBLICADOS[0].path, date: '2026-12-25', dateTime: '2026-12-25T10:52:00-03:00', dateText: '25 de dezembro de 2026', h1: PUBLICADOS[0].t };
 const tdCrumb = [...contCrumb, { name: 'Transformação digital em pequenas empresas', path: TD.path }];
 const tdFaq = faq([
   { q: 'O que é transformação digital em uma pequena empresa?', a: '<p>É mudar o jeito de trabalhar com apoio da tecnologia, para atender melhor, perder menos tempo e decidir com informação. Comprar um sistema é só uma parte disso.</p>' },
@@ -565,7 +566,7 @@ ${tdFaq.html}
       webpage(TD.path, TD.h1),
       {
         '@type': 'Article', '@id': pageUrl(TD.path) + '#article', headline: TD.h1, description: artTd.description,
-        image: SITE.url + artTd.image, datePublished: TD.date, dateModified: TD.date, inLanguage: 'pt-BR',
+        image: SITE.url + artTd.image, datePublished: TD.dateTime, dateModified: TD.dateTime, inLanguage: 'pt-BR',
         author: PERSON_REF,
         publisher: PERSON_REF, mainEntityOfPage: { '@id': pageUrl(TD.path) + '#page' },
       },
