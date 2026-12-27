@@ -1,5 +1,5 @@
 // Conteúdo do viviroque.com.br. Texto em primeira pessoa (o site é de uma pessoa); FAQ em terceira pessoa para quem cita.
-// Marcadores <!-- REVISAR --> ficam no HTML: itens que a Viviane precisa confirmar antes de ir para a virada do DNS.
+// Marcadores <!-- REVISAR --> ficam só aqui e em src/content-pages: itens que a Viviane precisa confirmar. A página publicada sai sem comentários (src/pages/[...slug].astro).
 import { SITE } from '../../src/data/site.mjs';
 import { esc, faq, crumbLd, crumbHtml, wa, writePage, finish, pageUrl } from './lib.mjs';
 
@@ -13,13 +13,14 @@ const person = () => ({
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Viviane Roque',
+  alternateName: 'Vivi Roque',
   url: SITE.url + '/',
   image: SITE.url + '/img/viviane-roque-retrato.png',
   jobTitle: 'Fundadora',
   description: 'Especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial. Fundadora da Roque Business Evolution e do Aurora Premium.',
   sameAs: [SITE.linkedin, SITE.instagram],
   knowsAbout: ['Transformação digital', 'Desenvolvimento de sistemas', 'Desenvolvimento de aplicativos', 'Inteligência artificial para empresas', 'Automação de processos', 'Governança e PMO', 'Gestão de projetos', 'Mentoria para líderes e empresários', 'Sistemas de agendamento e gestão'],
-  worksFor: { '@id': RBE_ID },
+  worksFor: { '@type': 'Organization', '@id': RBE_ID, name: 'Roque Business Evolution', url: SITE.rbe },
   hasCredential: ['PMP', 'SAFe Agilist', 'PSM', 'Six Sigma Master Black Belt'].map((n) => ({ '@type': 'EducationalOccupationalCredential', name: n, credentialCategory: 'certification' })),
   alumniOf: [
     { '@type': 'EducationalOrganization', name: 'Columbia University' },
@@ -27,9 +28,11 @@ const person = () => ({
     { '@type': 'EducationalOrganization', name: 'FIA Business School' },
   ],
 });
-const website = () => ({ '@type': 'WebSite', '@id': SITE_ID, url: SITE.url + '/', name: 'Viviane Roque', inLanguage: 'pt-BR', publisher: { '@id': PERSON_ID } });
-const profile = (p, name, modified = '2026-10-21') => ({ '@type': 'ProfilePage', '@id': pageUrl(p) + '#profile', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, mainEntity: { '@id': PERSON_ID }, dateModified: modified });
-const webpage = (p, name, extra = {}) => ({ '@type': 'WebPage', '@id': pageUrl(p) + '#page', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, about: { '@id': PERSON_ID }, ...extra });
+// Referência curta à pessoa, com o nome junto: quem lê só esta página sabe de quem se trata.
+const PERSON_REF = { '@type': 'Person', '@id': PERSON_ID, name: 'Viviane Roque', url: SITE.url + '/quem-sou/' };
+const website = () => ({ '@type': 'WebSite', '@id': SITE_ID, url: SITE.url + '/', name: 'Viviane Roque', alternateName: 'Vivi Roque', inLanguage: 'pt-BR', publisher: { '@id': PERSON_ID } });
+const profile = (p, name, modified = '2026-12-27') => ({ '@type': 'ProfilePage', '@id': pageUrl(p) + '#profile', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, mainEntity: { '@id': PERSON_ID }, dateModified: modified });
+const webpage = (p, name, extra = {}) => ({ '@type': 'WebPage', '@id': pageUrl(p) + '#page', url: pageUrl(p), name, inLanguage: 'pt-BR', isPartOf: { '@id': SITE_ID }, about: PERSON_REF, ...extra });
 
 const cta = (text = 'Falar no WhatsApp', msg = WA_DEFAULT) => `<a class="btn" href="${wa(msg)}" rel="noopener">${text}</a>`;
 
@@ -52,7 +55,7 @@ const MARCOS = [
   { when: 'Hoje', who: 'Agência de IA', html: 'Hoje, a <a href="https://roquebusinessevolution.com/agentes-de-ia-para-empresas/">Roque Business Evolution é uma agência de IA</a> (AgencyAI): agentes de inteligência artificial, automação de processos, sites com SEO e software sob medida, junto com os produtos Aurora Premium e EngageBot.' },
 ];
 const timeline = `<ol class="tl pre" data-tl style="--n:${MARCOS.length}">
-${MARCOS.map((m, i) => `<li${i === 0 ? ' class="open"' : ''} style="--i:${i}"><button type="button" class="tl-btn" aria-expanded="${i === 0}" aria-controls="tl-p${i + 1}"><span class="tl-dot" aria-hidden="true"></span><span class="tl-when">${esc(m.when)}</span><span class="tl-who">${esc(m.who)}</span></button><div class="tl-panel" id="tl-p${i + 1}"><p>${m.html || esc(m.text)}</p></div></li>`).join('\n')}
+${MARCOS.map((m, i) => `<li${i === 0 ? ' class="open"' : ''} style="--i:${i}"><button type="button" class="tl-btn" aria-expanded="${i === 0}" aria-controls="tl-p${i + 1}"><span class="tl-dot" aria-hidden="true"></span> <span class="tl-when">${esc(m.when)}</span> <span class="tl-who">${esc(m.who)}</span></button><div class="tl-panel" id="tl-p${i + 1}"><p>${m.html || esc(m.text)}</p></div></li>`).join('\n')}
 </ol>`;
 const TL_JS = `
 (function () {
@@ -80,11 +83,16 @@ const TL_JS = `
   io.observe(tl);
 })();`;
 
+// Artigos publicados: cada um tem endereço próprio, embaixo de /conteudos/.
+const PUBLICADOS = [
+  { path: '/conteudos/transformacao-digital-em-pequenas-empresas/', t: 'Transformação digital em pequenas empresas: comece pelas pessoas', d: 'Por que o sistema sozinho não resolve e cinco passos para começar com a equipe junto.' },
+];
+
 // ------------------------------------------------------------------ HOME
 const home = {
   path: '/',
   title: 'Viviane Roque: Transformação Digital, IA e Gestão',
-  description: 'Viviane Roque, especialista em transformação digital, fundadora do Aurora Premium e da Roque Business Evolution. Desde 1998 em tecnologia.',
+  description: 'Viviane Roque (Vivi Roque), especialista em transformação digital, fundadora do Aurora Premium e da Roque Business Evolution. Desde 1998 em tecnologia.',
   image: OG('home'),
   js: TL_JS,
   body: `
@@ -92,7 +100,7 @@ const home = {
   <div class="hero-in">
     <div class="hero-text">
       <h1 id="h1">Tecnologia de grande empresa a serviço de quem empreende</h1>
-      <p class="lead">Sou Viviane Roque, especialista em transformação digital e fundadora do Aurora Premium. Trabalho com tecnologia desde 1998 e hoje levo esse repertório ao pequeno e médio empreendedor.</p>
+      <p class="lead">Sou Viviane Roque, a Vivi Roque, especialista em transformação digital e fundadora do Aurora Premium. Trabalho com tecnologia desde 1998 e hoje levo esse repertório ao pequeno e médio empreendedor.</p>
       <div class="btns">${cta()} <a class="btn ghost" href="/quem-sou/">Conhecer minha trajetória</a></div>
     </div>
     <div class="hero-photo"><img src="/img/viviane-roque-retrato-510w.webp" srcset="/img/viviane-roque-retrato-340w.webp 340w, /img/viviane-roque-retrato-510w.webp 510w" sizes="(min-width: 900px) 38vw, 100vw" width="510" height="564" alt="Retrato de Viviane Roque" fetchpriority="high" decoding="async"></div>
@@ -129,6 +137,16 @@ const home = {
   </div>
 </section>
 
+<section class="sec paper" id="artigos" aria-labelledby="art-h">
+  <div class="wrap">
+    <h2 id="art-h">Artigos de Viviane Roque</h2>
+    <ul class="list-art">
+${PUBLICADOS.slice(0, 3).map((a) => `      <li><h3><a href="${a.path}">${esc(a.t)}</a></h3><p>${esc(a.d)}</p></li>`).join('\n')}
+    </ul>
+    <p><a href="/conteudos/">Ver todos os conteúdos</a></p>
+  </div>
+</section>
+
 <section class="sec dark" id="conversar" aria-labelledby="cta-h">
   <div class="wrap">
     <h2 id="cta-h">Fale com Viviane Roque</h2>
@@ -141,8 +159,8 @@ const home = {
 
 // ------------------------------------------------------------------ QUEM SOU
 const quemFaq = faq([
-  { q: 'Quem é Viviane Roque?', a: '<p>Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998.</p>' },
-  { q: 'Qual é a trajetória de Viviane Roque?', a: '<p>Começou em 1998 na BCP, depois Claro, estruturando operações digitais. Passou pela Ernst & Young e pela NEC, atuou no PMO da Arena Fonte Nova na Copa de 2014, fundou a Roque Business Evolution, lançou o Aurora Premium em 2025 e criou o EngageBot. Hoje conduz uma agência de IA.</p>' },
+  { q: 'Quem é Viviane Roque?', a: '<p>Viviane Roque, conhecida como Vivi Roque, é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998.</p>' },
+  { q: 'Qual é a trajetória de Viviane Roque?', a: '<p>Começou em 1998 na BCP, depois Claro, estruturando operações digitais. Passou pela Ernst &amp; Young e pela NEC, atuou no PMO da Arena Fonte Nova na Copa de 2014, fundou a Roque Business Evolution, lançou o Aurora Premium em 2025 e criou o EngageBot. Hoje conduz uma agência de IA.</p>' },
   { q: 'O que é a Roque Business Evolution?', a: '<p>É a agência de IA, criação de sites, desenvolvimento de software e transformação digital fundada por Viviane Roque. O site é <a href="https://roquebusinessevolution.com/">roquebusinessevolution.com</a>.</p>' },
   { q: 'Viviane Roque trabalha com inteligência artificial?', a: '<p>Sim. Pela Roque Business Evolution, Viviane Roque conduz uma <a href="https://roquebusinessevolution.com/agentes-de-ia-para-empresas/">agência de IA</a> que cria agentes de inteligência artificial, automações e sites com SEO, e criou o EngageBot, atendimento com IA no WhatsApp.</p>' },
   { q: 'O que é o Aurora Premium?', a: '<p>É um sistema de agendamento e gestão para salões, barbearias, clínicas, spas e pet shops, lançado por Viviane Roque em 2025. O site é <a href="https://aurorapremium.com/">aurorapremium.com</a>.</p>' },
@@ -162,7 +180,7 @@ const quem = {
   <div class="wrap">
     ${crumbHtml(quemCrumb)}
     <h1 id="h1">Quem é Viviane Roque</h1>
-    <p class="lead">Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.</p>
+    <p class="lead">Viviane Roque, conhecida como Vivi Roque, é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Atua em tecnologia desde 1998.</p>
   </div>
 </section>
 
@@ -173,11 +191,11 @@ const quem = {
       <figure class="photo photo-r"><img src="/img/viviane-roque-escritorio-600w.webp" srcset="/img/viviane-roque-escritorio-400w.webp 400w, /img/viviane-roque-escritorio-600w.webp 600w" sizes="(min-width: 760px) 260px, 100vw" width="600" height="600" alt="Viviane Roque em seu escritório, com livros ao fundo" loading="lazy" decoding="async"></figure>
       <!-- REVISAR: texto definitivo da história virá em pacote da direção de marketing; este é o texto-base com os fatos confirmados. -->
       <p>Comecei em tecnologia em 1998, na BCP, que depois se tornou a Claro. Naquele tempo só existia telefonia analógica, e meu trabalho era estruturar operações digitais. Acompanhei a evolução das redes até o 4G.</p>
-      <p>Passei pela Ernst & Young, onde trabalhei na estrutura financeira de bancos e bandeiras de cartão. Depois, na NEC, colaborei na expansão de clientes, em telecomunicações e novas tecnologias. Atuei no PMO da Arena Fonte Nova, para a Copa de 2014, e como advisor na Arena Pernambuco.</p>
+      <p>Passei pela Ernst &amp; Young, onde trabalhei na estrutura financeira de bancos e bandeiras de cartão. Depois, na NEC, colaborei na expansão de clientes, em telecomunicações e novas tecnologias. Atuei no PMO da Arena Fonte Nova, para a Copa de 2014, e como advisor na Arena Pernambuco.</p>
             <p>Fundei a <a href="https://roquebusinessevolution.com/">Roque Business Evolution</a>, e por ela passei por manufatura, pelos lançamentos de Google e Apple e pelo desenvolvimento de sistemas para municípios. Em 2025 lancei o <a href="https://aurorapremium.com/">Aurora Premium</a>, sistema de agendamento e gestão para negócios de serviço. Depois veio o <a href="https://engagebot.com.br/">EngageBot</a>, atendimento com IA no WhatsApp e no site. Hoje a Roque Business Evolution é uma <a href="https://roquebusinessevolution.com/agentes-de-ia-para-empresas/">agência de IA</a> (AgencyAI).</p>
       <h2>Por que Viviane Roque leva tecnologia ao pequeno e médio empreendedor</h2>
       <p>Grandes empresas sempre tiveram acesso à tecnologia, à inteligência e à transformação digital. Quem empreende em um salão, em uma clínica ou em uma loja merece o mesmo nível de ferramenta, no tamanho do seu dia a dia. Meu trabalho é fazer essa ponte, gerando emprego e prosperidade.</p>
-      <p>Por isso escrevo e construo de um jeito simples: a tecnologia está a serviço de quem empreende, e não o contrário.</p>
+      <p>Por isso escrevo e construo de um jeito simples: a tecnologia está a serviço de quem empreende, e não o contrário. Os textos ficam na página de <a href="/conteudos/">conteúdos</a>.</p>
     </div>
   </div>
 </section>
@@ -247,7 +265,7 @@ const atua = {
         <li>Marketing estratégico orientado a dados.</li>
         <li>Times especializados para projetos estratégicos e operacionais.</li>
       </ul>
-      <p><a href="/para-empresas/">Veja a página para empresas</a>.</p>
+      <p><a href="/para-empresas/">Veja a página para empresas</a> ou leia o artigo <a href="${PUBLICADOS[0].path}">${esc(PUBLICADOS[0].t)}</a>.</p>
     </div>
   </div>
 </section>
@@ -256,10 +274,10 @@ const atua = {
   <div class="wrap">
     <h2 id="como-h">Como a consultoria de Viviane Roque acontece</h2>
     <ol class="steps">
-      <li><b>Diagnóstico</b>Entendo a empresa, os processos, os sistemas e os principais gargalos.</li>
-      <li><b>Planejamento</b>Defino objetivos, indicadores e um roteiro de implementação.</li>
-      <li><b>Execução</b>Implementação prática, com acompanhamento direto.</li>
-      <li><b>Capacitação</b>Preparo as equipes para manter as mudanças no dia a dia.</li>
+      <li><b>Diagnóstico.</b> Entendo a empresa, os processos, os sistemas e os principais gargalos.</li>
+      <li><b>Planejamento.</b> Defino objetivos, indicadores e um roteiro de implementação.</li>
+      <li><b>Execução.</b> Implementação prática, com acompanhamento direto.</li>
+      <li><b>Capacitação.</b> Preparo as equipes para manter as mudanças no dia a dia.</li>
     </ol>
   </div>
 </section>
@@ -322,10 +340,10 @@ const ment = {
   <div class="wrap">
     <h2 id="cf-h">Como funciona</h2>
     <ol class="steps">
-      <li><b>Diagnóstico</b>Uma conversa profunda para identificar os padrões e os bloqueios que travam seu avanço.</li>
-      <li><b>Plano estratégico</b>Objetivos claros, metas tangíveis e um plano de ação estruturado.</li>
-      <li><b>Execução acompanhada</b>Sessões regulares, combinados entre as sessões e ajustes de rota.</li>
-      <li><b>Revisão</b>Medimos o que mudou e definimos os próximos passos.</li>
+      <li><b>Diagnóstico.</b> Uma conversa profunda para identificar os padrões e os bloqueios que travam seu avanço.</li>
+      <li><b>Plano estratégico.</b> Objetivos claros, metas tangíveis e um plano de ação estruturado.</li>
+      <li><b>Execução acompanhada.</b> Sessões regulares, combinados entre as sessões e ajustes de rota.</li>
+      <li><b>Revisão.</b> Medimos o que mudou e definimos os próximos passos.</li>
     </ol>
   </div>
 </section>
@@ -418,10 +436,6 @@ const emp = {
 
 // ------------------------------------------------------------------ CONTEÚDOS
 const contCrumb = [{ name: 'Início', path: '/' }, { name: 'Conteúdos', path: '/conteudos/' }];
-// Artigos publicados: cada um tem endereço próprio, embaixo de /conteudos/.
-const PUBLICADOS = [
-  { path: '/conteudos/transformacao-digital-em-pequenas-empresas/', t: 'Transformação digital em pequenas empresas: comece pelas pessoas', d: 'Por que o sistema sozinho não resolve e cinco passos para começar com a equipe junto.' },
-];
 const ARTIGOS = [
   ['O que CEOs subestimam ao assumir uma operação local no Brasil', 'As armadilhas culturais e operacionais que derrubam líderes globais ao assumir operações locais.'],
   ['Por que crescimento sem governança destrói margens', 'Crescer rápido é o sonho de qualquer negócio. Sem governança, vira ineficiência e perda de margem.'],
@@ -552,8 +566,8 @@ ${tdFaq.html}
       {
         '@type': 'Article', '@id': pageUrl(TD.path) + '#article', headline: TD.h1, description: artTd.description,
         image: SITE.url + artTd.image, datePublished: TD.date, dateModified: TD.date, inLanguage: 'pt-BR',
-        author: { '@type': 'Person', '@id': PERSON_ID, name: 'Viviane Roque', url: SITE.url + '/quem-sou/' },
-        publisher: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': pageUrl(TD.path) + '#page' },
+        author: PERSON_REF,
+        publisher: PERSON_REF, mainEntityOfPage: { '@id': pageUrl(TD.path) + '#page' },
       },
       tdFaq.ld, crumbLd(tdCrumb),
     ];

@@ -26,7 +26,8 @@ const { head: rawHead, css, ld, body: rawBody, js } = pageParts(dir);
 const updated = contentPages().find((p) => p.dir === dir).lastmod;
 
 let head = rawHead;
-let body = rawBody;
+// Anotações internas (<!-- REVISAR -->) ficam no repositório e não vão para a página publicada.
+let body = rawBody.replace(/<!--[\s\S]*?-->\s*/g, '');
 // Endereço de teste (GitHub Pages em /<repo>/): noindex e links/imagens apontando para o próprio teste.
 if (process.env.SITE_ENV === 'staging') {
   const base = `/${SITE.repo}`;

@@ -11,7 +11,10 @@
     "@id": "https://viviroque.com.br/#website"
    },
    "about": {
-    "@id": "https://viviroque.com.br/#viviane-roque"
+    "@type": "Person",
+    "@id": "https://viviroque.com.br/#viviane-roque",
+    "name": "Viviane Roque",
+    "url": "https://viviroque.com.br/quem-sou/"
    }
   },
   {

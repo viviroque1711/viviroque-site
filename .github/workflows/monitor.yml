@@ -20,3 +20,6 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/monitor.mjs
+      - name: Pede cada página com o nome de cada robô de busca e de IA
+        if: always()
+        run: node scripts/check-robots.mjs --live https://viviroque.com.br

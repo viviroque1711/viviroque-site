@@ -14,7 +14,7 @@ Site estático (Astro, `trailingSlash: 'always'`, `build.format: 'directory'`) p
 
 ## Regras
 - Nenhum depoimento, número de resultado ou avaliação inventado; nada de `Review`/`AggregateRating` no JSON-LD.
-- Não publique e-mail, endereço, CPF nem a liderança de "500+ profissionais" até a Viviane confirmar (marcados `<!-- REVISAR -->`).
+- Não publique e-mail, endereço, CPF nem a liderança de "500+ profissionais" até a Viviane confirmar (marcados `<!-- REVISAR -->` em `build.mjs`; os comentários não vão para a página publicada).
 - Não trocar nameservers, não mexer em MX/SPF/DKIM/DMARC/TXT ao apontar o domínio; virada de DNS só com autorização da Viviane.
 - O `@id` da Viviane (`https://viviroque.com.br/#viviane-roque`) é o mesmo nos três sites (aurorapremium.com, roquebusinessevolution.com e este).
 - Fontes self-host (`@fontsource`), sem Google Fonts em tempo de execução. Sem preto puro, sem fundo creme, sem degradê decorativo.

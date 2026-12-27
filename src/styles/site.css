@@ -199,6 +199,7 @@ ul, ol { margin: 0 0 1.1em; }
 .list-art li:last-child { border-bottom: 1px solid var(--line); }
 .list-art h3 { font-size: 1.2rem; margin-bottom: .3rem; }
 .list-art p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+.list-art + p { margin: 1.25rem 0 0; }
 
 /* perguntas frequentes */
 .faq { margin-top: 1.5rem; max-width: var(--read); border-top: 1px solid var(--line); }

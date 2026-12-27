@@ -6,6 +6,7 @@
    "@id": "https://viviroque.com.br/#website",
    "url": "https://viviroque.com.br/",
    "name": "Viviane Roque",
+   "alternateName": "Vivi Roque",
    "inLanguage": "pt-BR",
    "publisher": {
     "@id": "https://viviroque.com.br/#viviane-roque"
@@ -23,12 +24,13 @@
    "mainEntity": {
     "@id": "https://viviroque.com.br/#viviane-roque"
    },
-   "dateModified": "2026-10-21"
+   "dateModified": "2026-12-27"
   },
   {
    "@type": "Person",
    "@id": "https://viviroque.com.br/#viviane-roque",
    "name": "Viviane Roque",
+   "alternateName": "Vivi Roque",
    "url": "https://viviroque.com.br/",
    "image": "https://viviroque.com.br/img/viviane-roque-retrato.png",
    "jobTitle": "Fundadora",
@@ -49,7 +51,10 @@
     "Sistemas de agendamento e gestão"
    ],
    "worksFor": {
-    "@id": "https://roquebusinessevolution.com/#org"
+    "@type": "Organization",
+    "@id": "https://roquebusinessevolution.com/#org",
+    "name": "Roque Business Evolution",
+    "url": "https://roquebusinessevolution.com/"
    },
    "hasCredential": [
     {

@@ -13,12 +13,13 @@
    "mainEntity": {
     "@id": "https://viviroque.com.br/#viviane-roque"
    },
-   "dateModified": "2026-10-21"
+   "dateModified": "2026-12-27"
   },
   {
    "@type": "Person",
    "@id": "https://viviroque.com.br/#viviane-roque",
    "name": "Viviane Roque",
+   "alternateName": "Vivi Roque",
    "url": "https://viviroque.com.br/",
    "image": "https://viviroque.com.br/img/viviane-roque-retrato.png",
    "jobTitle": "Fundadora",
@@ -39,7 +40,10 @@
     "Sistemas de agendamento e gestão"
    ],
    "worksFor": {
-    "@id": "https://roquebusinessevolution.com/#org"
+    "@type": "Organization",
+    "@id": "https://roquebusinessevolution.com/#org",
+    "name": "Roque Business Evolution",
+    "url": "https://roquebusinessevolution.com/"
    },
    "hasCredential": [
     {
@@ -104,7 +108,7 @@
      "name": "Quem é Viviane Roque?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Viviane Roque é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998."
+      "text": "Viviane Roque, conhecida como Vivi Roque, é especialista em transformação digital, desenvolvimento de sistemas e aplicativos e inteligência artificial, fundadora da Roque Business Evolution e do Aurora Premium. Trabalha com tecnologia desde 1998."
      }
     },
     {

@@ -11,7 +11,10 @@
     "@id": "https://viviroque.com.br/#website"
    },
    "about": {
-    "@id": "https://viviroque.com.br/#viviane-roque"
+    "@type": "Person",
+    "@id": "https://viviroque.com.br/#viviane-roque",
+    "name": "Viviane Roque",
+    "url": "https://viviroque.com.br/quem-sou/"
    }
   },
   {
@@ -30,7 +33,10 @@
     "url": "https://viviroque.com.br/quem-sou/"
    },
    "publisher": {
-    "@id": "https://viviroque.com.br/#viviane-roque"
+    "@type": "Person",
+    "@id": "https://viviroque.com.br/#viviane-roque",
+    "name": "Viviane Roque",
+    "url": "https://viviroque.com.br/quem-sou/"
    },
    "mainEntityOfPage": {
     "@id": "https://viviroque.com.br/conteudos/transformacao-digital-em-pequenas-empresas/#page"
