@@ -13,6 +13,7 @@ Site estático (Astro, `trailingSlash: 'always'`, `build.format: 'directory'`) p
 - **Imagens de compartilhamento e ícones:** `node scripts/og-build.mjs <caminho do puppeteer-core>` (só no computador).
 
 ## Regras
+- Exceção aprovada pela Viviane em 27/12/2026: a rotina diária de melhoria das páginas publica sozinha mudanças de texto, title, meta, H1, perguntas frequentes, links internos e ALT em páginas que já existem, depois de todos os portões aprovados, seguindo `ROTINA.md` do repositório viviroque1711/painel-roque. Página nova, endereço, layout, animação, imagem nova, preço e fato não publicado continuam esperando o sim dela.
 - Nenhum depoimento, número de resultado ou avaliação inventado; nada de `Review`/`AggregateRating` no JSON-LD.
 - Não publique e-mail, endereço, CPF nem a liderança de "500+ profissionais" até a Viviane confirmar (marcados `<!-- REVISAR -->` em `build.mjs`; os comentários não vão para a página publicada).
 - Não trocar nameservers, não mexer em MX/SPF/DKIM/DMARC/TXT ao apontar o domínio; virada de DNS só com autorização da Viviane.
